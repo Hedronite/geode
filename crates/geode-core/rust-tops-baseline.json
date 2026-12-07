@@ -53,10 +53,11 @@
     "src/vfs.rs::read_range_at": 15.017337198886567
   },
   "coverage": {
-    "crate_line": 94.08400204883046,
+    "crate_line": 93.95,
     "files": {
       "src/inject.rs": 86.35968722849695,
       "src/jev.rs": 78.46441947565543,
+      "src/keyring.rs": 88.62,
       "src/manifest.rs": 89.26553672316385
     }
   },

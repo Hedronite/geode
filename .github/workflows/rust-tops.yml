@@ -261,11 +261,13 @@ jobs:
           GEODE_REQUIRE_NU: "1"
         run: |
           base="origin/${{ github.base_ref || github.event.repository.default_branch }}"
-          cargo tops doctor --max-tier 1 --base "$base"
+          rc=0
+          cargo tops doctor --max-tier 1 --base "$base" || rc=1
           for member in crates/geode-core crates/geode-cli crates/geode-tui crates/geode-os crates/geode-redact; do
-            cargo tops gate --max-tier 1 --base "$base" --path "$member"
-            cargo tops baseline --check --path "$member"
+            cargo tops gate --max-tier 1 --base "$base" --path "$member" || rc=1
+            cargo tops baseline --check --path "$member" || rc=1
           done
+          exit $rc
 
   floor-arch:
     runs-on: ubuntu-latest
@@ -293,7 +295,14 @@ jobs:
         run: .github/scripts/install-nushell.sh
       - name: cargo nextest
         run: |
-          cargo install cargo-nextest --version 0.9.148 --locked
+          # The repository pins rustc 1.89.0, which cannot compile nextest
+          # 0.9.148 from source. Use the pinned 0.9.145 prebuilt and verify it.
+          curl -fsSL -o /tmp/cargo-nextest.tar.gz \
+            https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.145/cargo-nextest-0.9.145-x86_64-unknown-linux-gnu.tar.gz
+          echo "32aa82416099eb12fffae9cf1a279ad201fecbd3f74826c613e32e9006b29867  /tmp/cargo-nextest.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/cargo-nextest.tar.gz -C /tmp
+          install -m 0755 /tmp/cargo-nextest /github/home/.cargo/bin/cargo-nextest
+          cargo-nextest nextest --version
           id builder >/dev/null 2>&1 || useradd --create-home builder
           chown -R builder:builder "$GITHUB_WORKSPACE" /github/home/.cargo /github/home/.rustup
           # Root reads a mode 000 allow-cmds file. The floor runs tests as builder.
