@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "crate": "geode-redact",
+  "functions": {
+    "src/named.rs::NamedRedactor::try_new": 7.0,
+    "src/scan.rs::Rule::id": 13.70370370370371,
+    "src/scan.rs::Scanner::entropy": 13.0,
+    "src/scan.rs::Scanner::scan": 8.001780894342877,
+    "src/scan.rs::Scanner::with_known_values": 6.049382716049383,
+    "src/scan.rs::match_at": 16.00651333197639
+  },
+  "lints": {
+    "src/lib.rs::clippy::expect_used": 7,
+    "src/lib.rs::clippy::fn_params_excessive_bools": 6,
+    "src/lib.rs::clippy::indexing_slicing": 23,
+    "src/lib.rs::clippy::missing_panics_doc": 4,
+    "src/lib.rs::missing_debug_implementations": 4,
+    "src/named.rs::clippy::exhaustive_enums": 2,
+    "src/named.rs::clippy::expect_used": 4,
+    "src/named.rs::clippy::indexing_slicing": 18,
+    "src/named.rs::clippy::missing_panics_doc": 2,
+    "src/named.rs::clippy::too_many_lines": 2,
+    "src/named.rs::missing_debug_implementations": 2,
+    "src/scan.rs::clippy::allow_attributes": 2,
+    "src/scan.rs::clippy::allow_attributes_without_reason": 2,
+    "src/scan.rs::clippy::exhaustive_enums": 2,
+    "src/scan.rs::clippy::expect_used": 2,
+    "src/scan.rs::clippy::indexing_slicing": 52,
+    "src/scan.rs::clippy::missing_panics_doc": 2
+  },
+  "suppressions": {
+    "src/scan.rs::allow(clippy::cast_precision_loss)": 1
+  }
+}
