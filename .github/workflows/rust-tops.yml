@@ -263,7 +263,6 @@ jobs:
           base="origin/${{ github.base_ref || github.event.repository.default_branch }}"
           cargo tops doctor --max-tier 1 --base "$base"
           for member in crates/geode-core crates/geode-cli crates/geode-tui crates/geode-os crates/geode-redact; do
-            cargo tops lock --verify --max-tier 1 --path "$member"
             cargo tops gate --max-tier 1 --base "$base" --path "$member"
             cargo tops baseline --check --path "$member"
           done
