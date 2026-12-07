@@ -306,6 +306,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn unlock_wrapped_roundtrip() {
         let isk = isk();
         let passphrase = b"correct horse battery staple";
@@ -325,6 +329,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn unlock_wrapped_wrong_passphrase_is_auth_fail() {
         let wrapped =
             wrap_identity_passphrase(&isk(), b"right", Argon2Params::DEFAULT_CHEAP).expect("wrap");
@@ -429,6 +437,10 @@ mod tests {
     // G5a: the wrapped-unlock path must also accept an explicit "now" so its
     // idle-timer origin is deterministic, matching unlock_at.
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn unlock_wrapped_at_binds_idle_origin_to_now() {
         let isk = isk();
         let passphrase = b"correct horse battery staple";

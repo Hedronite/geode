@@ -363,6 +363,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn unmount_persists_a_kind_dir_row_and_reopen_lists_it() {
         let (d, vid) = fixture();
         let root = d.path().join("v.geode");

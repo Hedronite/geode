@@ -3,6 +3,10 @@
 //! The Nushell body may spawn only the metadata allowlist. Fixture bytes
 //! and the generated identity key must not appear in wrapped output.
 //! `cat` is called once, directly, to show those bytes are in the vault.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::fs;
 use std::os::unix::fs::PermissionsExt;

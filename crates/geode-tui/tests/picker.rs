@@ -1,4 +1,8 @@
 //! G4 (v311): honest verb tabs and multi-source vault picker discovery.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::{Path, PathBuf};
 

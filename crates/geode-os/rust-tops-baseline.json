@@ -18,7 +18,7 @@
     "src/spawn.rs::supervise": 15.160150555758015
   },
   "coverage": {
-    "crate_line": 90.32586558044808,
+    "crate_line": 90.32586558044807,
     "crate_region": 88.54051054384017,
     "files": {
       "src/lib.rs": 44.0,
@@ -28,7 +28,6 @@
   "lints": {
     "src/egress.rs::clippy::cast_possible_truncation": 12,
     "src/egress.rs::clippy::exhaustive_enums": 6,
-    "src/egress.rs::clippy::expect_used": 1,
     "src/egress.rs::clippy::indexing_slicing": 35,
     "src/egress.rs::clippy::let_underscore_must_use": 10,
     "src/egress.rs::clippy::missing_errors_doc": 2,
@@ -44,7 +43,6 @@
     "src/spawn.rs::clippy::allow_attributes_without_reason": 2,
     "src/spawn.rs::clippy::cast_sign_loss": 4,
     "src/spawn.rs::clippy::exhaustive_enums": 2,
-    "src/spawn.rs::clippy::expect_used": 7,
     "src/spawn.rs::clippy::indexing_slicing": 2,
     "src/spawn.rs::clippy::let_underscore_must_use": 22,
     "src/spawn.rs::clippy::multiple_unsafe_ops_per_block": 4,
@@ -54,14 +52,16 @@
     "src/spawn.rs::clippy::redundant_clone": 1,
     "src/spawn.rs::clippy::too_many_lines": 2,
     "src/spawn.rs::missing_docs": 26,
-    "tests/deny_core.rs::clippy::expect_used": 9,
     "tests/deny_core.rs::clippy::let_underscore_must_use": 2,
     "tests/deny_core.rs::clippy::multiple_unsafe_ops_per_block": 1,
     "tests/deny_core.rs::clippy::panic": 1,
     "tests/deny_core.rs::clippy::too_many_lines": 1
   },
   "suppressions": {
+    "src/egress.rs::expect(clippy::expect_used)": 1,
     "src/netns.rs::allow(clippy::cast_possible_truncation)": 1,
-    "src/spawn.rs::allow(clippy::unnecessary_cast)": 1
+    "src/spawn.rs::allow(clippy::unnecessary_cast)": 1,
+    "src/spawn.rs::expect(clippy::expect_used)": 7,
+    "tests/deny_core.rs::expect(clippy::expect_used)": 1
   }
 }

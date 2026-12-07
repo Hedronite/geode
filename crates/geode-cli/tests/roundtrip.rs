@@ -11,6 +11,10 @@
 //!
 //! No passphrases, no key bytes, no plaintext in assertions beyond the
 //! fixture's own throwaway content.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};

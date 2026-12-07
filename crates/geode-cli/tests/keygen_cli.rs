@@ -7,6 +7,10 @@
 //! 4. `0600` and `create_new` hold for every mode.
 //! 5. A raw kind 0x00 key in the v1.2.1 layout still loads.
 //! 6. `--keychain` (ignored: needs an OS keychain) unlocks with no prompt.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::Path;
 use std::process::{Command, Output, Stdio};

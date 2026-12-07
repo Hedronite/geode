@@ -22,6 +22,10 @@
 //!
 //! No key bytes or passphrases are inlined in this file; keys are
 //! generated per-test with `keygen`.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::Path;
 use std::process::{Command, Output};

@@ -889,6 +889,10 @@ mod tests {
         BEFORE_EXEC.with(|h| *h.borrow_mut() = Some(Box::new(f)));
     }
 
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn sh() -> PathBuf {
         std::fs::canonicalize("/bin/sh").expect("sh")
     }
@@ -922,6 +926,10 @@ mod tests {
     /// ships `/bin/echo` as a uutils multicall symlink, so copying or
     /// canonicalizing it runs coreutils under the wrong argv[0]; a small rust
     /// binary behaves identically on Linux and macOS.
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn echo_helper(dir: &Path, tag: &str) -> PathBuf {
         use std::os::unix::fs::PermissionsExt;
         let dir = std::fs::canonicalize(dir).unwrap();
@@ -983,6 +991,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn pinned_non_platform_helper_runs() {
         // A rustc binary, not a copy of /bin/sh. macOS launch constraints
         // SIGKILL a relocated platform image; this one is ad-hoc signed.
@@ -1104,6 +1116,10 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn collect(spec: SpawnSpec) -> (ChildOutcome, Vec<u8>, Vec<u8>) {
         let (mut out, mut err) = (Vec::new(), Vec::new());
         let o = spawn(spec, |s, c| match s {
@@ -1443,6 +1459,10 @@ int main(int argc, char **argv) {
     /// refused by the seatbelt as well.
     #[cfg(target_os = "macos")]
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn macos_egress_denied_host_sends_nothing() {
         let dir = tmpdir("macos-egress-deny");
         let probe = dir.join("probe.py");
@@ -1481,6 +1501,10 @@ int main(int argc, char **argv) {
     /// (b) curl and osascript cannot be exec'd from inside the seatbelt.
     #[cfg(target_os = "macos")]
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn macos_egress_network_helper_is_denied() {
         let (port, seen) = http_upstream();
         let script = format!(
@@ -1616,6 +1640,10 @@ int main(int argc, char **argv) {
 
     /// `allow_hosts` empty is unconfined. A non-empty list applies the seatbelt.
     #[cfg(target_os = "macos")]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn capture_lsopen(sp: SpawnSpec, allow_hosts: &[String]) -> (String, String, ChildOutcome) {
         let (mut out, mut err) = (Vec::new(), Vec::new());
         let outcome = spawn_with(sp, &ChildIdentity::Inherit, allow_hosts, |st, c| match st {

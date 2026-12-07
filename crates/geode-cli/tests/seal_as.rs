@@ -7,6 +7,10 @@
 //!      (NUL cannot travel in argv; the unit test in `cmd::seal` covers it).
 //! G0c: a token issued with `--allow-prefix api/` lists the `--as` entry and
 //!      does not treat a basename-only `svc-a.txt` as inside `api/`.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};

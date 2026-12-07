@@ -14,7 +14,6 @@
 //! partial one. Color is never the only carrier of security state
 //! (14-tui §11.5): verify fail / policy deny / mounted-rw also carry
 //! glyphs/text - those glyphs live in `draw.rs`, not here.
-
 #![cfg_attr(not(feature = "tui"), allow(dead_code))]
 
 use ratatui::style::Color;

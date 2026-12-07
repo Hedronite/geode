@@ -31,7 +31,6 @@
 //! depends on ratatui. No `unsafe` (forbidden workspace-wide). No plaintext
 //! body pane by default. No scrollback of preview content. No spawn-and-
 //! parse of `geode` stdout.
-
 #![forbid(unsafe_code)]
 #![deny(missing_debug_implementations)]
 #![allow(clippy::module_name_repetitions)]

@@ -15,7 +15,10 @@
 //! public ids. [`Preview`] plaintext is held in a [`zeroize::Zeroizing`]
 //! buffer dropped (zeroized) on row change, close, or lock. No ISK/EK/
 //! passphrase is ever painted; only public ids leave this module.
-
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 #![cfg_attr(not(feature = "tui"), allow(dead_code))]
 
 use std::path::{Path, PathBuf};

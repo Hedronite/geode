@@ -9,6 +9,10 @@
 //!    still works on an existing verb and prints the upgraded warning.
 //!
 //! Dummy passphrases only. No key bytes in any captured output.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::io::Write as _;
 use std::os::unix::fs::PermissionsExt;

@@ -1,5 +1,4 @@
 //! `geode open` — decrypt a vault (or prefix) out to a directory (04-vault 3).
-
 #![allow(clippy::cast_possible_truncation)]
 
 use std::path::{Path, PathBuf};

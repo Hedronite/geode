@@ -17,6 +17,10 @@
 //!    (10-policy 2.5, `token::issue_narrow`).
 //!
 //! No passphrases, no key bytes, no ISK in any captured output.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::Path;
 use std::process::{Command, Output};

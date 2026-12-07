@@ -3,6 +3,10 @@
 //! Facet `TypeSafe` / System One is the transport; this module classifies.
 //! It never seals, opens, or verifies, and it never sees a `GTOK` or ISK.
 //! Prefix / `../` / TTL / MAC stay in [`crate::agent_ops`] / [`crate::token`].
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::{Path, PathBuf};
 use std::process::Command;

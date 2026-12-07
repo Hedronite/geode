@@ -5,6 +5,10 @@
 //! percent-encoding, and the canonical JSON string. Alignment fragments
 //! shorter than 8 bytes are dropped. A value shorter than 8 bytes is refused
 //! and is not indexed. Prefix matches are replaced with `[REDACTED]`.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::collections::BTreeSet;
 

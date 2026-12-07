@@ -10,7 +10,6 @@
 //!
 //! Key labels recorded for the footer are public chrome (e.g. `"q"`,
 //! `"Enter"`, `"v"`) — never the byte representation of any secret.
-
 #![cfg_attr(not(feature = "tui"), allow(dead_code))]
 
 use crossterm::event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers};

@@ -607,6 +607,10 @@ mod x25519_tests {
     /// drives the shipped function, not a copy.
     #[test]
     #[allow(clippy::similar_names)]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn x25519_vector_matches_shipped_wrap() {
         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("..")

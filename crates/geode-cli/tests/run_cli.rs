@@ -25,6 +25,10 @@
 //! allowed hosts is refused before spawn. They are compiled only with that
 //! feature, so a default-feature run stays green and still runs the no-host
 //! refusal tests. CI runs this file with the feature.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};

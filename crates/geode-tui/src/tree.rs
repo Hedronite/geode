@@ -5,7 +5,6 @@
 //! is the same entries in `geode list` order — no directories, no indent.
 //! Paths and sizes are public metadata (14-tui §4); nothing here is a
 //! secret.
-
 #![cfg_attr(not(feature = "tui"), allow(dead_code))]
 
 use std::collections::{BTreeMap, BTreeSet};

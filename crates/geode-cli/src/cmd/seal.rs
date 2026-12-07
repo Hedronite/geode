@@ -1,5 +1,4 @@
 //! `geode seal` — encrypt a file or tree into a vault (04-vault 2).
-
 #![allow(clippy::cast_possible_truncation)]
 #![allow(clippy::too_many_lines)]
 

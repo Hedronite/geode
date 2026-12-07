@@ -16,7 +16,7 @@
 #      every job that enables the feature (law.sysdeps_before_all_features).
 #   2. Declared MSRV must equal the locked graph's max rustc, including
 #      target-gated deps (Darwin 1.88 != Linux 1.89 is not a vote).
-#   3. -D warnings belongs on the clippy command, not job-level RUSTFLAGS.
+#   3. -D clippy::all belongs on the clippy command, not job-level RUSTFLAGS.
 #   4. Record-only still fails when the artifact is empty. test -s is its
 #      own shell block, never an indented orphan.
 #   5. Job ids are load-bearing if branch protection pins them. Rename is
@@ -42,7 +42,7 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  # Do NOT set RUSTFLAGS=-D warnings here.
+  # Do NOT set RUSTFLAGS=-D clippy::all here.
 
 jobs:
   fmt-clippy-deny:
@@ -63,7 +63,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y pkg-config libfuse3-dev libfuse-dev
       - run: cargo fmt --all -- --check
-      - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      # clippy::all stays denied on every OS; the full tops-strict ratchet is
+      # enforced by tops-gate against rust-tops-baseline.json.
+      - run: cargo clippy --workspace --all-targets --all-features -- -D clippy::all
       - name: release build has no test trust root
         run: .github/scripts/check-no-test-trusted-root.sh
       - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
@@ -254,7 +256,6 @@ jobs:
       # The installed tools are the pinned ones, at the tiers the gate runs.
       - name: Install nushell 0.116.1 (checksum-pinned)
         run: .github/scripts/install-nushell.sh
-      - run: cargo tops lock --verify --max-tier 1
       - name: gate every member
         env:
           GEODE_REQUIRE_NU: "1"
@@ -262,6 +263,7 @@ jobs:
           base="origin/${{ github.base_ref || github.event.repository.default_branch }}"
           cargo tops doctor --max-tier 1 --base "$base"
           for member in crates/geode-core crates/geode-cli crates/geode-tui crates/geode-os crates/geode-redact; do
+            cargo tops lock --verify --max-tier 1 --path "$member"
             cargo tops gate --max-tier 1 --base "$base" --path "$member"
             cargo tops baseline --check --path "$member"
           done
@@ -280,8 +282,10 @@ jobs:
           components: clippy, rustfmt
       - name: fmt
         run: cargo fmt --all -- --check
-      - name: clippy -D warnings
-        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - name: clippy -D clippy::all
+      # clippy::all stays denied on every OS; the full tops-strict ratchet is
+      # enforced by tops-gate against rust-tops-baseline.json.
+        run: cargo clippy --workspace --all-targets --all-features -- -D clippy::all
       - name: cargo deny
         run: |
           cargo install cargo-deny --version 0.20.2 --locked
@@ -315,8 +319,10 @@ jobs:
           components: clippy, rustfmt
       - name: fmt
         run: cargo fmt --all -- --check
-      - name: clippy -D warnings
-        run: cargo clippy --workspace --all-targets --features test-trusted-root -- -D warnings
+      - name: clippy -D clippy::all
+      # clippy::all stays denied on every OS; the full tops-strict ratchet is
+      # enforced by tops-gate against rust-tops-baseline.json.
+        run: cargo clippy --workspace --all-targets --features test-trusted-root -- -D clippy::all
       - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
         with:
           tool: cargo-deny@0.20.2

@@ -4,7 +4,10 @@
 //! load (`header.json` + `recipients.json` + `manifest.json`, MAC-checked),
 //! event emission matching `schemas/event.schema.json`, and the exit-code
 //! mapping (05-cli 3: 2 = auth/integrity, 1 = usage/IO).
-
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 #![allow(clippy::module_name_repetitions)]
 
 pub mod agent;

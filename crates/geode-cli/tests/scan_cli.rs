@@ -10,6 +10,10 @@
 //!   root each exit 1.
 //! - Fingerprints are keyed: a different key gives a different fingerprint.
 //! - `scan.key` and `default.gkey` inside a root are always findings.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};

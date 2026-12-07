@@ -6,6 +6,10 @@
 //! prefix), and asserts every `secret: true` var is hydrated
 //! `from: env:…` with no `value:` literal. A collection that hardcodes a
 //! token, key path, or ISK fails here.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::PathBuf;
 

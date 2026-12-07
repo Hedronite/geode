@@ -25,6 +25,10 @@
 //! force usage/IO/config errors to exit **1** so scripts can distinguish
 //! "you typed it wrong" (1) from "the vault is compromised" (2).
 //! `--help` and `--version` are successful displays (exit 0), not errors.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 mod cmd;
 mod output;

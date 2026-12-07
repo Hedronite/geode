@@ -10,6 +10,10 @@
 //!
 //! The directory argument defaults to `vectors/v1` relative to the current
 //! working directory. Files are written atomically.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::PathBuf;
 

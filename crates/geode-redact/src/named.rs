@@ -5,6 +5,10 @@
 //! [`Placeholder::Hidden`]. A prefix match is always `[REDACTED]`. Hits are
 //! counted per binding name; prefix hits are not counted. Additive: the
 //! unnamed [`crate::Redactor`] is unchanged.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::collections::{BTreeMap, BTreeSet};
 
