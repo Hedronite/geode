@@ -18,7 +18,7 @@
     "src/spawn.rs::supervise": 15.160150555758015
   },
   "coverage": {
-    "crate_line": 90.32586558044807,
+    "crate_line": 90.32586558044808,
     "crate_region": 88.54051054384017,
     "files": {
       "src/lib.rs": 44.0,
