@@ -435,6 +435,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn load_missing_keyring_is_empty() {
         let dir = tempfile::tempdir().expect("tmpdir");
         let p = dir.path().join("keyring.json");
@@ -443,6 +447,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn save_then_load_roundtrips() {
         let dir = tempfile::tempdir().expect("tmpdir");
         let p = dir.path().join("keyring.json");
@@ -467,6 +475,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn load_rejects_unknown_schema() {
         let dir = tempfile::tempdir().expect("tmpdir");
         let p = dir.path().join("keyring.json");
@@ -478,6 +490,10 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn file_fallback_roundtrip_0600() {
         let dir = tempfile::tempdir().expect("tmpdir");
         let p = dir.path().join("default.gkey");
@@ -500,6 +516,10 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn file_fallback_refuses_world_readable() {
         use std::os::unix::fs::PermissionsExt;
         let dir = tempfile::tempdir().expect("tmpdir");
@@ -514,6 +534,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn store_secret_file_then_load_file_roundtrip() {
         let dir = tempfile::tempdir().expect("tmpdir");
         let p = dir.path().join("default.gkey");
@@ -524,6 +548,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn default_keyring_path_swaps_filename() {
         // Same process as the keyfile tests that rewrite HOME / XDG_CONFIG_HOME.
         let _env = crate::test_env::EnvGuard::lock();

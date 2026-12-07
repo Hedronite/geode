@@ -1,6 +1,10 @@
 //! G3 (v311): refuse `vault init` anywhere inside an existing vault, before
 //! creating any directory or file. The check canonicalizes the deepest
 //! existing ancestor so symlinked and relative paths are covered too.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};

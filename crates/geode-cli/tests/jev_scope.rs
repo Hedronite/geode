@@ -2,6 +2,10 @@
 //!
 //! Prefix / `../` stay code. Shadow: ask/deny/low-conf ≠ auto-allow.
 //! No GTOK / ISK in captured output.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::io::Write as _;
 use std::path::Path;

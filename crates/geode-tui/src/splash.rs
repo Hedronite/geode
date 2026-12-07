@@ -15,7 +15,6 @@
 //!
 //! Sampled RGB is splash-art only. Operator chrome still reads palette
 //! tokens from [`crate::theme::Palette`].
-
 #![cfg_attr(not(feature = "tui"), allow(dead_code))]
 
 use std::time::{Duration, Instant};

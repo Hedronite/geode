@@ -7,6 +7,10 @@ use std::path::Path;
 use std::process::Command;
 
 #[test]
+#[expect(
+    clippy::expect_used,
+    reason = "this function's expect messages name its invariants"
+)]
 fn abort_after_deny_core_dumps_leaves_no_core() {
     if std::env::var_os("GEODE_OS_ABORT_CHILD").is_some() {
         geode_os::deny_core_dumps().expect("deny_core_dumps");

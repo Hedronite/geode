@@ -21,6 +21,10 @@
 //!
 //! Pattern and entropy rules miss low-entropy secrets such as short
 //! passwords. The scan is a backstop, not an allowlist.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::fmt;
 use std::str::FromStr;

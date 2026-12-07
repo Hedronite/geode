@@ -21,6 +21,10 @@
 //!     V = Ntail ^ XCTR_K(S); U = UU ^ H_h(T, V); C = U || V
 //!   Decrypt is the inverse.
 //! ```
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use aes::Aes256;
 use cipher::{BlockDecrypt, BlockEncrypt, KeyInit};

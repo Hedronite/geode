@@ -3,6 +3,10 @@
 //! Builds a nested vault with the `geode` CLI (fixture only), then drives
 //! `geode_tui::keys::handle_key` and `geode_tui::draw::draw` **in-process**.
 //! Empty picker is not success: every verb test opens a real vault.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::fs;
 use std::path::PathBuf;

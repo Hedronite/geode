@@ -2,6 +2,10 @@
 //!
 //! G0b: defines the allowed chunk sizes and helpers. The actual seal/open
 //! is in [`crate::aead`]; chunk I/O lands in G2.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use crate::Error;
 

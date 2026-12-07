@@ -80,8 +80,10 @@ jobs:
             echo "cosign verified a signature under the wrong identity" >&2
             exit 1
           fi
-      - name: clippy -D warnings
-        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: clippy -D clippy::all
+      # clippy::all stays denied on every OS; the full tops-strict ratchet is
+      # enforced by tops-gate against rust-tops-baseline.json.
+        run: cargo clippy --workspace --all-targets -- -D clippy::all
 
   # One job, not the full matrix. Proves a pinned run of geode-pin-helper
   # under an injected trust root. A copied /bin/sh is SIGKILL'd:

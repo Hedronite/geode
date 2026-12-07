@@ -1047,6 +1047,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn macos_egress_proxy_binds_v4_and_v6() {
         let (v4, v6, port) = bind_proxy_loopback().expect("both loopback stacks");
         let c4 = TcpStream::connect(("127.0.0.1", port)).unwrap();

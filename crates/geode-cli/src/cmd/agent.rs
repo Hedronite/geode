@@ -24,6 +24,10 @@
 //! non-prefix intent. Prefix / `../` / TTL / MAC stay in core. Jev never
 //! sees a token and never decides seal/open/verify. Shadow: `auto_allow`
 //! is always false.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::collections::HashMap;
 use std::io::{BufRead as _, BufReader, Read as _, Write as _};

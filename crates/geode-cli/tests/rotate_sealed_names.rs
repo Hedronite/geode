@@ -3,6 +3,10 @@
 //! Seals a tree with sealed filenames, rotates twice (`--yes --reseal`), and
 //! requires `list`, `cat`, `open`, and `verify` (full + cheap) to keep
 //! working with the exact plaintext names and bytes after each rotation.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};

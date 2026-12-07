@@ -23,7 +23,6 @@
 //! buffer, which is zeroized on row change, close, and lock. `App` never
 //! holds ISK/EK/passphrase directly — EK lives inside the session in
 //! [`VaultCtx`], and only public ids are exposed to chrome.
-
 #![cfg_attr(not(feature = "tui"), allow(dead_code))]
 
 use std::collections::BTreeSet;

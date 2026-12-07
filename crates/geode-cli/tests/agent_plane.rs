@@ -17,6 +17,10 @@
 //!    Serving without a token exits 1.
 //!
 //! No passphrases, no key bytes, no ISK in any captured output.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::io::Write as _;
 use std::path::Path;

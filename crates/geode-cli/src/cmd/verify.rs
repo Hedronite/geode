@@ -1,5 +1,4 @@
 //! `geode verify` — full / cheap / sample (04-vault 4).
-
 #![allow(clippy::cast_possible_truncation)]
 #![allow(clippy::cast_precision_loss)]
 

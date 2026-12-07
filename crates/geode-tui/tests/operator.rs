@@ -9,7 +9,10 @@
 //!
 //! Also covers fail-closed (14-tui §13.2): a flipped ciphertext bit makes
 //! `verify` return `AuthFail` (exit 2 family), never a "looks fine".
-
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 #![allow(clippy::cast_possible_truncation)]
 
 use std::fs;

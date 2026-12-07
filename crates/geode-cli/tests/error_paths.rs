@@ -12,7 +12,10 @@
 //!
 //! Hermetic: each builds a vault in a unique temp dir, flips one byte
 //! in a sealed object, and runs `geode verify`.
-
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 #![allow(clippy::cast_possible_truncation)]
 
 use std::fs;

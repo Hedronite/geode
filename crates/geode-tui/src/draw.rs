@@ -14,7 +14,6 @@
 //! is painted, and only after the operator presses `p`. Color is never
 //! the only carrier of security state (14-tui §11.5). No ISK/EK/passphrase
 //! is ever painted (14-tui §4).
-
 #![cfg_attr(not(feature = "tui"), allow(dead_code))]
 
 use ratatui::layout::{Alignment, Constraint, Layout, Rect};

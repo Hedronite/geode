@@ -1914,6 +1914,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn mkdir_readdir_rename_unlink_namespace() {
         let (d, vid) = vfs_fixture();
         let mut vfs = open_vfs(&d, vid);
@@ -1977,6 +1981,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn mkdir_persists_a_kind_dir_row_and_reopen_lists_it() {
         let (d, vid) = vfs_fixture();
         let root = d.path().join("v.geode");
@@ -2130,6 +2138,10 @@ mod tests {
     // ---- G0c: persist on unmount, reopen, RO still works, no ISK ---------
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn unmount_persists_manifest_and_reopen_sees_it() {
         let (d, vid) = vfs_fixture();
         let root = d.path().join("v.geode");

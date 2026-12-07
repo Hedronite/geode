@@ -23,6 +23,10 @@
 //!
 //! Same plaintext name under the same epoch and parent seals to the same
 //! ciphertext name. That leak is documented (01-threat-model 5).
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use crate::kdf::{Epoch, VaultId};
 use crate::{Error, Result};

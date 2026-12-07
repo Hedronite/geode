@@ -1,4 +1,8 @@
 //! Bundled `TypeSafe` remainder collection: well-formed, secret-free, shadow.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::PathBuf;
 

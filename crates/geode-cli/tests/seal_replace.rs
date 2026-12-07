@@ -2,6 +2,10 @@
 //!
 //! The warning path is the stored path: the `--as` string, the directory
 //! relative path, or the sealed name when `--seal-names` is set.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};

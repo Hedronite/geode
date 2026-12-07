@@ -3,7 +3,10 @@
 //! The fixture is built with the `geode` CLI (subprocess, dummy keys,
 //! HOME/XDG isolated); the assertions drive `geode_tui::vault::open`
 //! in-process, as the TUI does.
-
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 #![cfg(feature = "tui")]
 
 use std::path::{Path, PathBuf};

@@ -154,6 +154,10 @@ mod tests {
         IdentitySecret::from_bytes([byte; 32])
     }
 
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn unhex(text: &str) -> Vec<u8> {
         data_encoding::HEXLOWER
             .decode(text.as_bytes())
@@ -231,6 +235,10 @@ mod tests {
     }
 
     #[test]
+    #[expect(
+        clippy::expect_used,
+        reason = "this function's expect messages name its invariants"
+    )]
     fn public_pem_is_spki_with_the_pinned_prefix() {
         let id = SigningIdentity::from_seed([0x42; 32]);
         let pem = id.public_pem();

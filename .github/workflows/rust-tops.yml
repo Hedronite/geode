@@ -1,17 +1,30 @@
-# rust-tops 1.0 instance — Hedronite/geode.
-# Floor, not ceiling. Drop-in draft (66 lines) lost: sysdeps, honest MSRV,
-# feature-matrix, artifact emptiness. This file is the proved instance.
+# rust-tops reference workflow (v0.1.0 harvest) — FLOOR, not ceiling.
+# Copy to .github/workflows/rust-tops.yml; edit {TOKENS}; add instance
+# sysdeps / feature-matrix cells. Never remove a job your class requires
+# to look greener on a headerless runner. `cargo tops init` appends the
+# class jobs §4 requires (fuzz-smoke, miri, kani, callgrind-hot).
 #
-# CI rustc = dtolnay/rust-toolchain@stable (latest stable).
-# rust-tops.lock records the measured *dev* host (citadel rustc 1.98.0).
-# Those are different numbers on purpose (G-CI7). Do not pretend they match.
+# Toolchain: rust-toolchain.toml (written by init from crate.msrv) is the
+# pin. Each job reads its channel and hands it to dtolnay/rust-toolchain,
+# which is pinned by commit and has no default toolchain. No job installs
+# `stable` (law.clippy_toolchain_pinned).
 #
-# Sysdeps: fuser 0.15.1 build.rs probes fuse3 >= 3.0 then fuse >= 2.6 and
-# unwraps. Ubuntu-latest ships neither. Install both packages on every job
-# that enables the fuse feature. Live mount stays dark (S-01).
-#
-# NO RUSTFLAGS here. -D warnings lives on the clippy command only (RS-14).
-# NO --fail-under-lines / --fail-above (S-04 record-only).
+# Harvested applying this protocol to a parser-codec + binary-cli workspace
+# with optional FFI:
+#   1. A feature that links FFI is a *build* requirement. --all-features
+#      counts. ubuntu-latest ships no C-ABI headers. Install sysdeps in
+#      every job that enables the feature (law.sysdeps_before_all_features).
+#   2. Declared MSRV must equal the locked graph's max rustc, including
+#      target-gated deps (Darwin 1.88 != Linux 1.89 is not a vote).
+#   3. -D clippy::all belongs on the clippy command, not job-level RUSTFLAGS.
+#   4. Record-only still fails when the artifact is empty. test -s is its
+#      own shell block, never an indented orphan.
+#   5. Job ids are load-bearing if branch protection pins them. Rename is
+#      a product change. Extra matrix keys rename GitHub checks.
+#   6. Drop-in is a floor. Instance matrices may add Darwin / mutants /
+#      fuzz / composite sysdeps actions; they may not drop sysdeps or MSRV.
+#   7. Do not put --fail-under-lines in this floor. Coverage floors live
+#      in rust-tops.yaml by class. Record the LCOV; assert it is nonempty.
 name: rust-tops
 
 on:
@@ -29,65 +42,79 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  # Do NOT set RUSTFLAGS=-D clippy::all here.
 
 jobs:
   fmt-clippy-deny:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
         with:
-          toolchain: stable
+          persist-credentials: false
+      - id: toolchain
+        run: echo "channel=$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 2026-10-16
+        with:
+          toolchain: ${{ steps.toolchain.outputs.channel }}
           components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: sysdeps (fuse compiles under --all-features)
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y pkg-config libfuse3-dev libfuse-dev
       - run: cargo fmt --all -- --check
-      - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      # clippy::all stays denied on every OS; the full tops-strict ratchet is
+      # enforced by tops-gate against rust-tops-baseline.json.
+      - run: cargo clippy --workspace --all-targets --all-features -- -D clippy::all
       - name: release build has no test trust root
         run: .github/scripts/check-no-test-trusted-root.sh
-      - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+      - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
         with:
-          tool: cargo-deny@0.20.2
+          tool: cargo-deny@0.18.9
+          fallback: none
       - run: cargo deny check
 
   nextest:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
         with:
-          toolchain: stable
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+          persist-credentials: false
+      - id: toolchain
+        run: echo "channel=$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 2026-10-16
+        with:
+          toolchain: ${{ steps.toolchain.outputs.channel }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: sysdeps (fuse compiles under --all-features)
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y pkg-config libfuse3-dev libfuse-dev
-      - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+      - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
         with:
-          tool: cargo-nextest@0.9.148
+          tool: cargo-nextest@0.9.145
+          fallback: none
       - name: Install nushell 0.116.1 (checksum-pinned)
         run: .github/scripts/install-nushell.sh
-      - name: cargo nextest
-        env:
+      - env:
           GEODE_REQUIRE_NU: "1"
         run: cargo nextest run --workspace --all-features --profile ci
       - run: cargo test --doc --workspace --all-features
 
   msrv:
-    # Honest floor = max rustc required by the LOCKED graph on this runner OS.
-    # Linux keyring chain: keyring -> secret-service -> aes 0.9.3 => 1.89.
-    # Darwin can pass 1.88; we declare the max over the shipped target set.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
         with:
-          toolchain: 1.89.0
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
-      - name: sysdeps
+          persist-credentials: false
+      # rust-toolchain.toml is crate.msrv, so this checks the declared MSRV.
+      - id: toolchain
+        run: echo "channel=$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 2026-10-16
+        with:
+          toolchain: ${{ steps.toolchain.outputs.channel }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: sysdeps (fuse compiles under --all-features)
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y pkg-config libfuse3-dev libfuse-dev
@@ -107,10 +134,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
         with:
-          toolchain: stable
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+          persist-credentials: false
+      - id: toolchain
+        run: echo "channel=$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 2026-10-16
+        with:
+          toolchain: ${{ steps.toolchain.outputs.channel }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: sysdeps (fuse leg only)
         if: contains(matrix.features, 'fuse')
         run: |
@@ -119,28 +150,34 @@ jobs:
       - run: cargo check -p ${{ matrix.package }} ${{ matrix.features }} --locked
 
   coverage-crap:
-    # RECORD-ONLY (S-04). Artifacts must be non-empty. No floor.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master 2026-10-16
         with:
-          toolchain: stable
+          persist-credentials: false
+      - id: toolchain
+        run: echo "channel=$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 2026-10-16
+        with:
+          toolchain: ${{ steps.toolchain.outputs.channel }}
           components: llvm-tools-preview
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
-      - name: sysdeps
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: sysdeps (fuse compiles under --all-features)
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y pkg-config libfuse3-dev libfuse-dev
-      - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+      - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
         with:
-          tool: cargo-nextest@0.9.148
-      - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+          tool: cargo-nextest@0.9.145
+          fallback: none
+      - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
         with:
           tool: cargo-llvm-cov@0.9.1
-      - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
+          fallback: none
+      - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
         with:
-          tool: cargo-crap@0.8.0
+          tool: cargo-crap@0.9.0
+          fallback: none
       - name: Install nushell 0.116.1 (checksum-pinned)
         run: .github/scripts/install-nushell.sh
       - env:
@@ -164,8 +201,74 @@ jobs:
           path: target/crap.json
           if-no-files-found: error
 
-  # G1b floor on Arch. Not pin-macos. The Ubuntu jobs above stay.
-  # archlinux has no GHA runner label; SPEC-gates uses this container.
+  # Runs the gate rust-tops.yaml declares: every enabled layer at tier <= 1,
+  # laws included when they are on. Not a --dry-run. fetch-depth: 0 because
+  # the mutation layer diffs against the base branch, which a depth-1 checkout
+  # does not have. --base names that branch: actions/checkout may not create
+  # origin/HEAD, and a gate with no base fails under CI. cargo-tops builds with Rust 1.99.1 (its rust-version),
+  # which can be newer than crate.msrv; the layers run on the pinned channel.
+  # The cargo-tops version is pinned; bump it when the kit publishes.
+  # Since 0.4.0 the gate enforces the coverage floors and the CRAP threshold
+  # and ratchet of rust-tops.yaml. Name a tracked gates.crap.baseline there,
+  # or every function is judged as new (PROTOCOL.md §16).
+  tops-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 2026-10-16
+        with:
+          toolchain: 1.99.1
+      - run: cargo +1.99.1 install cargo-tops --version 0.7.0 --locked
+      - id: toolchain
+        run: echo "channel=$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 2026-10-16
+        with:
+          toolchain: ${{ steps.toolchain.outputs.channel }}
+          components: clippy, rustfmt, llvm-tools-preview
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: sysdeps (fuse compiles under --all-features)
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y pkg-config libfuse3-dev libfuse-dev
+      - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
+        with:
+          tool: cargo-deny@0.18.9
+          fallback: none
+      - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
+        with:
+          tool: cargo-nextest@0.9.145
+          fallback: none
+      - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
+        with:
+          tool: cargo-llvm-cov@0.9.1
+          fallback: none
+      - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
+        with:
+          tool: cargo-crap@0.9.0
+          fallback: none
+      - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
+        with:
+          tool: cargo-mutants@27.1.0
+          fallback: none
+      # The installed tools are the pinned ones, at the tiers the gate runs.
+      - name: Install nushell 0.116.1 (checksum-pinned)
+        run: .github/scripts/install-nushell.sh
+      - name: gate every member
+        env:
+          GEODE_REQUIRE_NU: "1"
+        run: |
+          base="origin/${{ github.base_ref || github.event.repository.default_branch }}"
+          rc=0
+          cargo tops doctor --max-tier 1 --base "$base" || rc=1
+          for member in crates/geode-core crates/geode-cli crates/geode-tui crates/geode-os crates/geode-redact; do
+            cargo tops gate --max-tier 1 --base "$base" --path "$member" || rc=1
+            cargo tops baseline --check --path "$member" || rc=1
+          done
+          exit $rc
+
   floor-arch:
     runs-on: ubuntu-latest
     container: archlinux:latest
@@ -180,8 +283,10 @@ jobs:
           components: clippy, rustfmt
       - name: fmt
         run: cargo fmt --all -- --check
-      - name: clippy -D warnings
-        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - name: clippy -D clippy::all
+      # clippy::all stays denied on every OS; the full tops-strict ratchet is
+      # enforced by tops-gate against rust-tops-baseline.json.
+        run: cargo clippy --workspace --all-targets --all-features -- -D clippy::all
       - name: cargo deny
         run: |
           cargo install cargo-deny --version 0.20.2 --locked
@@ -190,7 +295,14 @@ jobs:
         run: .github/scripts/install-nushell.sh
       - name: cargo nextest
         run: |
-          cargo install cargo-nextest --version 0.9.148 --locked
+          # The repository pins rustc 1.89.0, which cannot compile nextest
+          # 0.9.148 from source. Use the pinned 0.9.145 prebuilt and verify it.
+          curl -fsSL -o /tmp/cargo-nextest.tar.gz \
+            https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.145/cargo-nextest-0.9.145-x86_64-unknown-linux-gnu.tar.gz
+          echo "32aa82416099eb12fffae9cf1a279ad201fecbd3f74826c613e32e9006b29867  /tmp/cargo-nextest.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/cargo-nextest.tar.gz -C /tmp
+          install -m 0755 /tmp/cargo-nextest /github/home/.cargo/bin/cargo-nextest
+          cargo-nextest nextest --version
           id builder >/dev/null 2>&1 || useradd --create-home builder
           chown -R builder:builder "$GITHUB_WORKSPACE" /github/home/.cargo /github/home/.rustup
           # Root reads a mode 000 allow-cmds file. The floor runs tests as builder.
@@ -215,8 +327,10 @@ jobs:
           components: clippy, rustfmt
       - name: fmt
         run: cargo fmt --all -- --check
-      - name: clippy -D warnings
-        run: cargo clippy --workspace --all-targets --features test-trusted-root -- -D warnings
+      - name: clippy -D clippy::all
+      # clippy::all stays denied on every OS; the full tops-strict ratchet is
+      # enforced by tops-gate against rust-tops-baseline.json.
+        run: cargo clippy --workspace --all-targets --features test-trusted-root -- -D clippy::all
       - uses: taiki-e/install-action@8cca0918f8471c33515202b73f56ab27f2bed283 # v2.87.29
         with:
           tool: cargo-deny@0.20.2
@@ -233,3 +347,12 @@ jobs:
         run: |
           rustup toolchain install 1.89.0 --profile minimal
           cargo +1.89.0 check --workspace --features test-trusted-root --locked
+
+
+  # mutants-diff: class overlay. Diff-scoped; no --baseline skip; default
+  # features usually need no FFI sysdeps. Do not mark required until one
+  # GHA run has a measured wall time.
+  #
+  # darwin-check: every cfg(target_os) needs a lane. brew/cask the headers
+  # the non-Linux build.rs probes. Cadence if the cask is unstable; file
+  # the gap, do not drop the cfg.

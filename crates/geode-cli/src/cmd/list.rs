@@ -1,5 +1,4 @@
 //! `geode list` / `geode cat` — read-side verbs (05-cli 2.7, 2.8).
-
 #![allow(clippy::cast_possible_truncation)]
 
 use std::io::Write as _;

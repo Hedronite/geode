@@ -2,6 +2,10 @@
 //!
 //! The fixture is interim argv and nothing else. This test reads that file
 //! and fails when a SPEC rule breaks. It does not spawn.
+#![expect(
+    clippy::expect_used,
+    reason = "intentional invariant panics whose expect messages document the reason"
+)]
 
 use std::collections::BTreeSet;
 use std::path::{Component, Path, PathBuf};
