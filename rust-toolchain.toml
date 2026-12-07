@@ -1,0 +1,5 @@
+# Written by `cargo tops adopt`: the toolchain rust-tops.lock pins, and the
+# components the enabled layers run (law clippy_toolchain_pinned).
+[toolchain]
+channel = "1.89.0"
+components = ["clippy", "rustfmt", "llvm-tools-preview"]
