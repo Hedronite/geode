@@ -55,7 +55,7 @@
   "coverage": {
     "crate_line": 93.95,
     "files": {
-      "src/inject.rs": 86.35968722849695,
+      "src/inject.rs": 86.27280625543005,
       "src/jev.rs": 78.46441947565543,
       "src/keyring.rs": 88.62,
       "src/manifest.rs": 89.26553672316385

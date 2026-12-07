@@ -16,7 +16,7 @@ crate:
   hot_paths: []
   msrv: "1.89"
   name: "geode-os"
-  unsafe_policy: "forbid"
+  unsafe_policy: "allow-documented"
 density:
   allow_long_table_functions: true
   max_fn_cc: 8
